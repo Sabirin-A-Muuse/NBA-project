@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA Player Trends | 1996–2023</title>
+<meta name="description" content="Five questions about NBA careers, age, scoring, international representation, and three-point shooting.">
+<style>
+:root{--navy:#101f2b;--ink:#172736;--muted:#526372;--paper:#f5f7f9;--line:#dce3e8;--blue:#246783;--orange:#ab4926;--purple:#7458a2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:radial-gradient(ellipse at top right,#2a5463 0%,transparent 58%),var(--navy);color:white;padding:clamp(2.6rem,7vw,5rem) 0}
+.kicker{letter-spacing:.15em;text-transform:uppercase;color:#ffbb91;font-size:.88rem;font-weight:750}
+h1,h2{line-height:1.05;letter-spacing:-.045em;margin:.25rem 0 .9rem}
+h1{font-size:clamp(3rem,8vw,7rem);font-weight:850}
+h2{font-size:clamp(2rem,4vw,3.15rem)}
+header p{max-width:660px;color:#e8f1f6}
+.metrics{display:flex;gap:1rem 3rem;flex-wrap:wrap;margin-top:2rem}
+.metrics strong{display:block;font-size:1.65rem;color:white}
+.metrics span{color:#d3e4ec}
+nav{background:white;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.35rem;padding:.7rem 0}
+a{color:var(--blue);text-underline-offset:3px}
+nav a{font-weight:650}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.lead{max-width:760px;margin:.6rem 0 1.2rem}
+figure{margin:0;background:white;padding:clamp(.75rem,3vw,1.5rem);border:1px solid var(--line);border-radius:.8rem}
+figure h3{margin:0 0 .5rem;font-size:1.12rem}
+.chart{overflow-x:auto}
+svg{width:100%;min-width:490px;display:block;font:13px system-ui;fill:var(--muted)}
+svg [data-i]{cursor:pointer}
+svg [data-i]:hover{filter:brightness(.7)}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;color:var(--muted)}
+.legend i{display:inline-block;width:.66rem;height:.66rem;border-radius:50%;margin-right:.35rem}
+.chart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.7rem}
+.chart-value{font-weight:650}
+figcaption,.method{color:var(--muted);font-size:.92rem;margin-top:.75rem}
+select{font:inherit;padding:.22rem .45rem;border:1px solid #9caeba;border-radius:.3rem;background:white;color:var(--ink)}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details{margin-top:1rem;background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.75rem 1rem}
+table{width:100%;border-collapse:collapse;margin-top:.65rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line)}
+th:nth-child(n+3),td:nth-child(n+3){text-align:right}
+footer{padding:1.6rem 0;color:var(--muted)}
+:focus-visible{outline:3px solid #bd632f;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker">1996–97 through 2022–23</div>
+<h1>NBA Player Trends</h1><p>How long did players stay in the league, when did their numbers peak, and how did the game change over 27 seasons?</p>
+<div class="metrics"><div><strong>12,844</strong><span>Player-season records</span></div><div><strong>27</strong><span>Seasons studied</span></div><div><strong>34.2</strong><span>Three-point attempts per team per game in 2022–23</span></div></div></div></header>
+<nav aria-label="Research questions"><div class="wrap"><a href="#careers">Careers</a><a href="#age">Age</a><a href="#scoring">Scoring</a><a href="#international">International players</a><a href="#threes">Three-pointers</a><a href="#sources">Sources</a></div></nav>
+<main class="wrap">
+<section id="careers"><h2>How many seasons did players appear in?</h2><p class="lead">Players appeared in <strong>5.03 seasons on average</strong>, with a median of <strong>4</strong>.</p><figure><h3>Distribution of observed seasons</h3><div id="career-chart"></div><figcaption>Counts distinct seasons for 2,548 unambiguous player names. Three shared names were excluded. Careers that extend beyond the study window are only partly observed.</figcaption></figure></section>
+<section id="age"><h2>How did performance vary with age?</h2><p class="lead">Scoring peaked at <strong>age 27</strong>, rebounds at <strong>28</strong>, and assists at <strong>33</strong> among the age groups studied. LeBron James averaged <strong>28.9 points</strong> at age 38 in 2022–23.</p><figure><h3>Average per-game production by age</h3><div id="age-chart"></div><figcaption>Includes seasons with 40 or more games and ages with at least 30 qualifying player-season records. The chart compares age groups across players and seasons.</figcaption></figure></section>
+<section id="scoring"><h2>Who led in scoring each season?</h2><p class="lead">James Harden recorded the highest qualifying average, <strong>36.1 points per game</strong> in 2018–19. Average scoring across all player-season records rose from <strong>8.03 to 9.12</strong> points per game between the first and last seasons.</p><figure><h3>Season leaders and average player scoring</h3><div id="scoring-chart"></div><figcaption>Leaders played at least 50 games. Official scoring-title eligibility uses a different rule. The season mean gives every player-season row equal weight.</figcaption></figure><details><summary>View all 27 scoring leaders</summary><table><thead><tr><th scope="col">Season</th><th scope="col">Player</th><th scope="col">Games</th><th scope="col">PPG</th></tr></thead><tbody id="leader-table"></tbody></table></details></section>
+<section id="international"><h2>How did international representation change?</h2><p class="lead">The share of rows with a non-USA country label rose from <strong>2.0% to 23.4%</strong>. In 2022–23, Joel Embiid, Luka Dončić, and Shai Gilgeous-Alexander each averaged more than 31 points per game.</p><figure><h3>Share of player records with a non-USA country label</h3><div id="intl-chart"></div><figcaption>Uses the country field for each player-season. Citizenship and official NBA international-player eligibility may use different definitions.</figcaption></figure></section>
+<section id="threes"><h2>How much did three-point volume grow?</h2><p class="lead">Teams went from <strong>16.8 to 34.2 attempts per game</strong>, an increase of roughly 104%. Stephen Curry made <strong>402 three-pointers</strong> in 2015–16 at 45.4% accuracy.</p><figure><h3>Three-point attempts per team per game</h3><div id="three-chart"></div><figcaption>The Kaggle file has no shot-attempt fields. Basketball-Reference supplies the 1996–97 to 2013–14 figures, Vertize Sports supplies 2014–15 to 2022–23, and NBA Communications provides Curry’s statistics.</figcaption></figure></section>
+<section id="sources"><h2>Data sources</h2><ul><li><a href="https://www.kaggle.com/datasets/justinas/nba-players-data">Kaggle · NBA Players by Justinas Cirtautas</a></li><li><a href="https://www.basketball-reference.com/tools/share.fcgi?id=alytS">Basketball-Reference · NBA league averages</a></li><li><a href="https://vertizesports.com/blog/nba-three-point-attempts-by-season">Vertize Sports · Three-point attempts by season</a></li><li><a href="https://pr.nba.com/stephen-curry-pbwa-2015-16-magic-johnson-award/">NBA Communications · Stephen Curry’s 2015–16 season</a></li></ul></section>
+</main><footer class="wrap">NBA Player Trends · Regular seasons 1996–97 to 2022–23</footer>
+<script type="application/json" id="data">{"seasons": ["1996-97", "1997-98", "1998-99", "1999-00", "2000-01", "2001-02", "2002-03", "2003-04", "2004-05", "2005-06", "2006-07", "2007-08", "2008-09", "2009-10", "2010-11", "2011-12", "2012-13", "2013-14", "2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23"], "career": [578, 409, 282, 219, 159, 150, 106, 111, 98, 104, 76, 65, 58, 48, 26, 18, 17, 11, 6, 5, 1, 1], "ages": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], "points": [8.88, 9.5, 9.86, 10.15, 9.83, 9.98, 10.46, 10.69, 10.93, 10.92, 10.69, 10.35, 10.06, 9.64, 9.67, 9.25, 8.58, 8.26, 8.38, 7.59, 7.62], "rebounds": [4.25, 4.09, 4.22, 4.27, 4.12, 4.11, 4.3, 4.35, 4.47, 4.5, 4.4, 4.28, 4.18, 4.13, 4.18, 4.21, 4.06, 4.09, 3.86, 3.69, 3.42], "assists": [1.64, 1.96, 2.01, 2.0, 1.99, 2.04, 2.16, 2.29, 2.37, 2.38, 2.36, 2.38, 2.41, 2.4, 2.44, 2.4, 2.3, 2.21, 2.38, 2.16, 2.26], "mean": [8.03, 7.95, 7.36, 7.99, 7.81, 7.98, 7.85, 7.75, 8.09, 7.98, 8.21, 8.27, 8.5, 8.57, 8.21, 7.93, 7.96, 8.09, 8.12, 8.35, 8.43, 8.16, 8.61, 8.73, 8.94, 8.24, 9.12], "share": [2.04, 3.19, 5.01, 5.48, 9.07, 11.59, 14.49, 13.8, 15.95, 17.47, 15.5, 15.52, 15.73, 16.97, 18.36, 17.36, 18.12, 19.09, 20.53, 21.22, 23.66, 21.11, 22.26, 23.63, 22.96, 21.98, 23.38], "leaders": [["1996-97", "Michael Jordan", 82, 29.6], ["1997-98", "Michael Jordan", 82, 28.7], ["1998-99", "Shareef Abdur-Rahim", 50, 23.0], ["1999-00", "Shaquille O'Neal", 79, 29.7], ["2000-01", "Allen Iverson", 71, 31.1], ["2001-02", "Allen Iverson", 60, 31.4], ["2002-03", "Tracy McGrady", 75, 32.1], ["2003-04", "Tracy McGrady", 67, 28.0], ["2004-05", "Allen Iverson", 75, 30.7], ["2005-06", "Kobe Bryant", 80, 35.4], ["2006-07", "Kobe Bryant", 77, 31.6], ["2007-08", "LeBron James", 75, 30.0], ["2008-09", "Dwyane Wade", 79, 30.2], ["2009-10", "Kevin Durant", 82, 30.1], ["2010-11", "Kevin Durant", 78, 27.7], ["2011-12", "Kevin Durant", 66, 28.0], ["2012-13", "Carmelo Anthony", 67, 28.7], ["2013-14", "Kevin Durant", 81, 32.0], ["2014-15", "Russell Westbrook", 67, 28.1], ["2015-16", "Stephen Curry", 79, 30.1], ["2016-17", "Russell Westbrook", 81, 31.6], ["2017-18", "James Harden", 72, 30.4], ["2018-19", "James Harden", 78, 36.1], ["2019-20", "James Harden", 68, 34.3], ["2020-21", "Stephen Curry", 63, 32.0], ["2021-22", "Joel Embiid", 68, 30.6], ["2022-23", "Joel Embiid", 66, 33.1]], "threes": [16.8, 12.7, 13.2, 13.7, 13.7, 14.7, 14.7, 14.9, 15.8, 16.0, 16.9, 18.1, 18.1, 18.1, 18.0, 18.4, 20.0, 21.5, 22.4, 24.1, 27.0, 29.0, 32.0, 34.1, 34.6, 35.2, 34.2]}</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const colors=['#246783','#ab4926','#7458a2'];
+function chart(id,labels,series,ticks,{bars=false,suffix='',picker='Season',describe}={}) {
+  const root=document.getElementById(id);
+  const x=i=>62+669*(i+(bars?.5:0))/(labels.length-(bars?0:1));
+  const y=v=>220-185*v/ticks.at(-1);
+  const axis=ticks.map(t=>'<line x1="62" x2="731" y1="'+y(t)+'" y2="'+y(t)+'" stroke="#dce3e8"/><text x="53" y="'+(y(t)+4)+'" text-anchor="end">'+t+suffix+'</text>');
+  const years=labels.flatMap((label,i)=>i%Math.ceil(labels.length/7)===0||i===labels.length-1?['<text x="'+x(i)+'" y="246" text-anchor="middle">'+label+'</text>']:[]);
+  const marks=series.map(([name,values],j)=>{
+    const color=colors[j];
+    if(bars)return values.map((v,i)=>'<rect data-i="'+i+'" x="'+(x(i)-10)+'" y="'+y(v)+'" width="20" height="'+(220-y(v))+'" fill="'+color+'"><title>'+labels[i]+': '+v+'</title></rect>').join('');
+    const path=values.map((v,i)=>x(i)+','+y(v)).join(' ');
+    return '<polyline fill="none" stroke="'+color+'" stroke-width="2.8" points="'+path+'"/>'+values.map((v,i)=>'<circle data-i="'+i+'" cx="'+x(i)+'" cy="'+y(v)+'" r="4.8" fill="'+color+'" stroke="white"><title>'+labels[i]+' · '+name+': '+v+suffix+'</title></circle>').join('');
+  });
+  const legend=series.length>1?'<div class="legend">'+series.map(([name],j)=>'<span><i style="background:'+colors[j]+'"></i>'+name+'</span>').join('')+'</div>':'';
+  root.innerHTML=legend+'<div class="chart" tabindex="0" role="region" aria-label="Scrollable chart"><svg viewBox="0 0 780 265" aria-hidden="true">'+axis.join('')+years.join('')+marks.join('')+'</svg></div><div class="chart-controls"><label>'+picker+' <select>'+labels.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select></label><output class="chart-value" aria-live="polite"></output></div>';
+  const select=root.querySelector('select');
+  const output=root.querySelector('output');
+  function update() {
+    const i=Number(select.value);
+    output.textContent=describe?describe(i):series.map(([name,v])=>v[i]+suffix+' '+name).join(' · ');
+  }
+  select.addEventListener('change',update);
+  root.querySelector('svg').addEventListener('click',event=>{
+    const point=event.target.closest('[data-i]');
+    if(point){select.value=point.dataset.i;update();}
+  });
+  update();
+}
+chart('career-chart',data.career.map((_,i)=>i+1),[['players',data.career]],[0,150,300,450,600],{bars:true,picker:'Seasons observed'});
+chart('age-chart',data.ages,[['points per game',data.points],['rebounds per game',data.rebounds],['assists per game',data.assists]],[0,3,6,9,12],{picker:'Age'});
+chart('scoring-chart',data.seasons,[['Scoring leader',data.leaders.map(r=>r[3])],['Average player',data.mean]],[0,10,20,30,40],{describe:i=>data.leaders[i][1]+' · '+data.leaders[i][3].toFixed(1)+' PPG · Player average '+data.mean[i].toFixed(2)});
+chart('intl-chart',data.seasons,[['of player records',data.share]],[0,5,10,15,20,25,30],{suffix:'%'});
+chart('three-chart',data.seasons,[['attempts per team per game',data.threes]],[0,10,20,30,40]);
+for(const [year,player,games,points] of data.leaders) {
+  const row=document.getElementById('leader-table').insertRow();
+  for(const value of [year,player,games,points.toFixed(1)]) row.insertCell().textContent=value;
+}
+</script>
+</body>
+</html>
